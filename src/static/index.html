@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EK Academy Planer</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #333;
+        }
+
+        .logo .dot {
+            color: #ff6b35;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #ff6b35;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #f5f5f5;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        /* Login Page */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .login-logo .dot {
+            color: #ff6b35;
+        }
+
+        .login-tagline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #ff6b35;
+            font-size: 1.2rem;
+        }
+
+        .tagline-text {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .login-subtitle {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle .highlight {
+            color: #ff6b35;
+            font-weight: 700;
+        }
+
+        .login-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 1rem 2rem;
+            text-align: center;
+            background: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .login-tab.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .login-tab:not(.active) {
+            color: #666;
+        }
+
+        .login-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .form-input::placeholder {
+            color: #999;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #e55a2b;
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .form-footer {
+            text-align: center;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .assignments-list {
+            list-style: none;
+        }
+
+        .assignment-item {
+            padding: 1rem;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .assignment-item:hover {
+            border-color: #ff6b35;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.1);
+        }
+
+        .assignment-date {
+            font-weight: 600;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .assignment-details {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Forms */
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #e1e5e9;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff6b35;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .login-form {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .login-logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-header">
+            <div class="login-logo">EK<span class="dot">.</span>ACADEMY<sup>®</sup></div>
+            <div class="login-tagline">
+                <div class="stars">★★★★★</div>
+                <div class="tagline-text">Loved by Schools</div>
+            </div>
+            <div class="login-subtitle">
+                Hier entsteht Entwicklung,<br>
+                die bleibt. <span class="highlight">SPORT. SOZIALES.</span>
+            </div>
+        </div>
+
+        <div class="login-tabs">
+            <button class="login-tab active" id="loginTab">Anmelden</button>
+            <button class="login-tab" id="registerTab">Registrieren</button>
+        </div>
+
+        <div class="login-form">
+            <div id="loginForm">
+                <h2 class="form-title">Anmelden</h2>
+                <p class="form-subtitle">Melden Sie sich mit Ihrem Benutzernamen und Passwort an</p>
+                
+                <div id="loginError" class="alert alert-error hidden"></div>
+                
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Benutzername</label>
+                        <input type="email" class="form-input" id="loginEmail" placeholder="Benutzername" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Passwort</label>
+                        <input type="password" class="form-input" id="loginPassword" placeholder="Passwort" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="loginSubmit">Anmelden</button>
+                </form>
+                
+                <div class="form-footer">
+                    Noch kein Konto? <a href="#" id="switchToRegister">Jetzt registrieren</a>
+                </div>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <h2 class="form-title">Registrieren</h2>
+                <p class="form-subtitle">Erstellen Sie ein neues Konto</p>
+                
+                <div id="registerError" class="alert alert-error hidden"></div>
+                <div id="registerSuccess" class="alert alert-success hidden"></div>
+                
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label class="form-label" for="registerName">Name</label>
+                        <input type="text" class="form-input" id="registerName" placeholder="Vollständiger Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">E-Mail</label>
+                        <input type="email" class="form-input" id="registerEmail" placeholder="E-Mail Adresse" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">Passwort</label>
+                        <input type="password" class="form-input" id="registerPassword" placeholder="Passwort" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="registerSubmit">Registrieren</button>
+                </form>
+                
+                <div class="form-footer">
+                    Bereits ein Konto? <a href="#" id="switchToLogin">Jetzt anmelden</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">EK<span class="dot">.</span>ACADEMY</div>
+                    <nav>
+                        <ul class="nav-menu">
+                            <li><a href="#" onclick="showDashboard()">Dashboard</a></li>
+                            <li><a href="#" onclick="showAssignments()">Einsätze</a></li>
+                            <li id="adminNav" class="hidden">
+                                <a href="#" onclick="showAdmin()">Verwaltung</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="user-info">
+                        <span id="userName">Benutzer</span>
+                        <button class="logout-btn" onclick="logout()">Abmelden</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- Dashboard -->
+                <div id="dashboardView">
+                    <div class="dashboard">
+                        <div class="dashboard-card">
+                            <h2 class="card-title">Meine nächsten Einsätze</h2>
+                            <ul id="upcomingAssignments" class="assignments-list">
+                                <li class="loading"><div class="spinner"></div></li>
+                            </ul>
+                        </div>
+                        <div class="dashboard-card">
+                            <h2 class="card-title">Schnellzugriff</h2>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="showAssignments()">Alle Einsätze anzeigen</button>
+                                <button class="btn btn-secondary" onclick="showProfile()">Profil bearbeiten</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignments View -->
+                <div id="assignmentsView" class="hidden">
+                    <div class="form-section">
+                        <h2 class="section-title">Meine Einsätze</h2>
+                        <div id="assignmentsList">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin View -->
+                <div id="adminView" class="hidden">
+                    <div class="form-section">
+                        <h2 class="section-title">Verwaltung</h2>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                            <button class="btn btn-primary" onclick="showSchools()">Schulen</button>
+                            <button class="btn btn-primary" onclick="showStaff()">Mitarbeiter</button>
+                            <button class="btn btn-primary" onclick="showOffers()">Angebote</button>
+                            <button class="btn btn-primary" onclick="showAllAssignments()">Alle Einsätze</button>
+                        </div>
+                        <div id="adminContent">
+                            <p>Wählen Sie einen Bereich aus der Navigation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let currentView = 'dashboard';
+
+        // API helper functions
+        async function apiCall(endpoint, options = {}) {
+            const response = await fetch(endpoint, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            });
+            
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({ error: 'Network error' }));
+                throw new Error(error.error || 'Request failed');
+            }
+            
+            return response.json();
+        }
+
+        // Authentication
+        async function login(email, password) {
+            try {
+                const result = await apiCall('/api/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+                
+                currentUser = result.user;
+                showMainApp();
+                loadDashboard();
+            } catch (error) {
+                showError('loginError', error.message);
+            }
+        }
+
+        async function register(name, email, password) {
+            try {
+                await apiCall('/api/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, password })
+                });
+                
+                showSuccess('registerSuccess', 'Registrierung erfolgreich! Sie können sich jetzt anmelden.');
+                setTimeout(() => {
+                    switchToLogin();
+                }, 2000);
+            } catch (error) {
+                showError('registerError', error.message);
+            }
+        }
+
+        async function logout() {
+            try {
+                await apiCall('/api/auth/logout', { method: 'POST' });
+            } catch (error) {
+                console.error('Logout error:', error);
+            } finally {
+                currentUser = null;
+                showLoginPage();
+            }
+        }
+
+        async function checkAuth() {
+            try {
+                const result = await apiCall('/api/auth/check-auth');
+                if (result.authenticated) {
+                    currentUser = result.user;
+                    showMainApp();
+                    loadDashboard();
+                } else {
+                    showLoginPage();
+                }
+            } catch (error) {
+                showLoginPage();
+            }
+        }
+
+        // UI functions
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        function showSuccess(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        function hideAlerts() {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.classList.add('hidden');
+            });
+        }
+
+        function showLoginPage() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name;
+            
+            // Show/hide admin navigation
+            if (currentUser.is_admin) {
+                document.getElementById('adminNav').classList.remove('hidden');
+            } else {
+                document.getElementById('adminNav').classList.add('hidden');
+            }
+        }
+
+        function switchToLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginTab').classList.add('active');
+            document.getElementById('registerTab').classList.remove('active');
+            hideAlerts();
+        }
+
+        function switchToRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('loginTab').classList.remove('active');
+            document.getElementById('registerTab').classList.add('active');
+            hideAlerts();
+        }
+
+        // View functions
+        function showView(viewId) {
+            document.querySelectorAll('[id$="View"]').forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        function showDashboard() {
+            showView('dashboardView');
+            loadDashboard();
+        }
+
+        function showAssignments() {
+            showView('assignmentsView');
+            loadMyAssignments();
+        }
+
+        function showAdmin() {
+            if (!currentUser.is_admin) return;
+            showView('adminView');
+        }
+
+        // Data loading functions
+        async function loadDashboard() {
+            try {
+                const result = await apiCall('/api/dashboard');
+                const container = document.getElementById('upcomingAssignments');
+                
+                if (result.upcoming_assignments.length === 0) {
+                    container.innerHTML = '<li style="padding: 1rem; text-align: center; color: #666;">Keine bevorstehenden Einsätze</li>';
+                } else {
+                    container.innerHTML = result.upcoming_assignments.map(assignment => `
+                        <li class="assignment-item" onclick="showAssignmentDetails(${assignment.id})">
+                            <div class="assignment-date">${formatDate(assignment.date)} ${assignment.start_time}-${assignment.end_time}</div>
+                            <div class="assignment-details">
+                                ${assignment.school_name} - ${assignment.offer_name}
+                            </div>
+                        </li>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        async function loadMyAssignments() {
+            try {
+                const assignments = await apiCall('/api/my-assignments');
+                const container = document.getElementById('assignmentsList');
+                
+                if (assignments.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">Keine Einsätze gefunden</p>';
+                } else {
+                    container.innerHTML = `
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Datum</th>
+                                    <th>Zeit</th>
+                                    <th>Schule</th>
+                                    <th>Angebot</th>
+                                    <th>Status</th>
+                                    <th>Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${assignments.map(assignment => `
+                                    <tr>
+                                        <td>${formatDate(assignment.date)}</td>
+                                        <td>${assignment.start_time}-${assignment.end_time}</td>
+                                        <td>${assignment.school_name}</td>
+                                        <td>${assignment.offer_name}</td>
+                                        <td>${assignment.status}</td>
+                                        <td>
+                                            <button class="btn btn-secondary" onclick="showAssignmentDetails(${assignment.id})">Details</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading assignments:', error);
+            }
+        }
+
+        function showAssignmentDetails(assignmentId) {
+            // TODO: Implement assignment details modal
+            alert(`Assignment details for ID: ${assignmentId}`);
+        }
+
+        // Admin functions (placeholder)
+        function showSchools() {
+            document.getElementById('adminContent').innerHTML = '<p>Schulverwaltung - In Entwicklung</p>';
+        }
+
+        function showStaff() {
+            document.getElementById('adminContent').innerHTML = '<p>Mitarbeiterverwaltung - In Entwicklung</p>';
+        }
+
+        function showOffers() {
+            document.getElementById('adminContent').innerHTML = '<p>Angebotsverwaltung - In Entwicklung</p>';
+        }
+
+        function showAllAssignments() {
+            document.getElementById('adminContent').innerHTML = '<p>Einsatzverwaltung - In Entwicklung</p>';
+        }
+
+        function showProfile() {
+            alert('Profil bearbeiten - In Entwicklung');
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('de-DE');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form
+            document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+                e.preventDefault();
+                hideAlerts();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                login(email, password);
+            });
+
+            // Register form
+            document.getElementById('registerFormElement').addEventListener('submit', function(e) {
+                e.preventDefault();
+                hideAlerts();
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                register(name, email, password);
+            });
+
+            // Tab switching
+            document.getElementById('loginTab').addEventListener('click', switchToLogin);
+            document.getElementById('registerTab').addEventListener('click', switchToRegister);
+            document.getElementById('switchToRegister').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchToRegister();
+            });
+            document.getElementById('switchToLogin').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchToLogin();
+            });
+
+            // Check authentication on page load
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
