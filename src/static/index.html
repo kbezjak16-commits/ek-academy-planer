@@ -870,21 +870,238 @@
             alert(`Assignment details for ID: ${assignmentId}`);
         }
 
-        // Admin functions (placeholder)
-        function showSchools() {
-            document.getElementById('adminContent').innerHTML = '<p>Schulverwaltung - In Entwicklung</p>';
+        // Admin functions
+        async function showSchools() {
+            try {
+                const schools = await apiCall('/api/schools');
+                document.getElementById('adminContent').innerHTML = `
+                    <h3>Schulverwaltung</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="showAddSchoolForm()">Neue Schule hinzufügen</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Adresse</th>
+                                <th>Ansprechpartner</th>
+                                <th>E-Mail</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${schools.map(school => `
+                                <tr>
+                                    <td>${school.name}</td>
+                                    <td>${school.address || '-'}</td>
+                                    <td>${school.contact_person || '-'}</td>
+                                    <td>${school.contact_email || '-'}</td>
+                                    <td>
+                                        <button class="btn btn-secondary" onclick="editSchool(${school.id})">Bearbeiten</button>
+                                        <button class="btn btn-danger" onclick="deleteSchool(${school.id})">Löschen</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                document.getElementById('adminContent').innerHTML = `<p style="color: red;">Fehler beim Laden der Schulen: ${error.message}</p>`;
+            }
         }
 
-        function showStaff() {
-            document.getElementById('adminContent').innerHTML = '<p>Mitarbeiterverwaltung - In Entwicklung</p>';
+        async function showStaff() {
+            try {
+                const staff = await apiCall('/api/staff');
+                document.getElementById('adminContent').innerHTML = `
+                    <h3>Mitarbeiterverwaltung</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="showAddStaffForm()">Neuen Mitarbeiter hinzufügen</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>E-Mail</th>
+                                <th>Telefon</th>
+                                <th>Qualifikationen</th>
+                                <th>Admin</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${staff.map(member => `
+                                <tr>
+                                    <td>${member.name}</td>
+                                    <td>${member.email}</td>
+                                    <td>${member.phone || '-'}</td>
+                                    <td>${member.skills || '-'}</td>
+                                    <td>${member.is_admin ? 'Ja' : 'Nein'}</td>
+                                    <td>
+                                        <button class="btn btn-secondary" onclick="editStaff(${member.id})">Bearbeiten</button>
+                                        ${member.id !== currentUser.id ? `<button class="btn btn-danger" onclick="deleteStaff(${member.id})">Löschen</button>` : ''}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                document.getElementById('adminContent').innerHTML = `<p style="color: red;">Fehler beim Laden der Mitarbeiter: ${error.message}</p>`;
+            }
         }
 
-        function showOffers() {
-            document.getElementById('adminContent').innerHTML = '<p>Angebotsverwaltung - In Entwicklung</p>';
+        async function showOffers() {
+            try {
+                const offers = await apiCall('/api/offers');
+                document.getElementById('adminContent').innerHTML = `
+                    <h3>Angebotsverwaltung</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="showAddOfferForm()">Neues Angebot hinzufügen</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Kategorie</th>
+                                <th>Beschreibung</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${offers.map(offer => `
+                                <tr>
+                                    <td>${offer.name}</td>
+                                    <td>${offer.category || '-'}</td>
+                                    <td>${offer.description || '-'}</td>
+                                    <td>
+                                        <button class="btn btn-secondary" onclick="editOffer(${offer.id})">Bearbeiten</button>
+                                        <button class="btn btn-danger" onclick="deleteOffer(${offer.id})">Löschen</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                document.getElementById('adminContent').innerHTML = `<p style="color: red;">Fehler beim Laden der Angebote: ${error.message}</p>`;
+            }
         }
 
-        function showAllAssignments() {
-            document.getElementById('adminContent').innerHTML = '<p>Einsatzverwaltung - In Entwicklung</p>';
+        async function showAllAssignments() {
+            try {
+                const assignments = await apiCall('/api/assignments');
+                document.getElementById('adminContent').innerHTML = `
+                    <h3>Einsatzverwaltung</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="showAddAssignmentForm()">Neuen Einsatz planen</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Datum</th>
+                                <th>Zeit</th>
+                                <th>Mitarbeiter</th>
+                                <th>Schule</th>
+                                <th>Angebot</th>
+                                <th>Status</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${assignments.map(assignment => `
+                                <tr>
+                                    <td>${formatDate(assignment.date)}</td>
+                                    <td>${assignment.start_time}-${assignment.end_time}</td>
+                                    <td>${assignment.staff_name}</td>
+                                    <td>${assignment.school_name}</td>
+                                    <td>${assignment.offer_name}</td>
+                                    <td>${assignment.status}</td>
+                                    <td>
+                                        <button class="btn btn-secondary" onclick="showAssignmentDetails(${assignment.id})">Details</button>
+                                        <button class="btn btn-danger" onclick="deleteAssignment(${assignment.id})">Löschen</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                document.getElementById('adminContent').innerHTML = `<p style="color: red;">Fehler beim Laden der Einsätze: ${error.message}</p>`;
+            }
+        }
+
+        // Placeholder functions for forms and actions
+        function showAddSchoolForm() {
+            alert('Formular zum Hinzufügen einer Schule - wird in der nächsten Version implementiert');
+        }
+
+        function showAddStaffForm() {
+            alert('Formular zum Hinzufügen eines Mitarbeiters - wird in der nächsten Version implementiert');
+        }
+
+        function showAddOfferForm() {
+            alert('Formular zum Hinzufügen eines Angebots - wird in der nächsten Version implementiert');
+        }
+
+        function showAddAssignmentForm() {
+            alert('Formular zum Planen eines Einsatzes - wird in der nächsten Version implementiert');
+        }
+
+        function editSchool(id) {
+            alert(`Schule bearbeiten (ID: ${id}) - wird in der nächsten Version implementiert`);
+        }
+
+        function editStaff(id) {
+            alert(`Mitarbeiter bearbeiten (ID: ${id}) - wird in der nächsten Version implementiert`);
+        }
+
+        function editOffer(id) {
+            alert(`Angebot bearbeiten (ID: ${id}) - wird in der nächsten Version implementiert`);
+        }
+
+        async function deleteSchool(id) {
+            if (confirm('Sind Sie sicher, dass Sie diese Schule löschen möchten?')) {
+                try {
+                    await apiCall(`/api/schools/${id}`, { method: 'DELETE' });
+                    showSchools(); // Refresh the list
+                } catch (error) {
+                    alert(`Fehler beim Löschen: ${error.message}`);
+                }
+            }
+        }
+
+        async function deleteStaff(id) {
+            if (confirm('Sind Sie sicher, dass Sie diesen Mitarbeiter löschen möchten?')) {
+                try {
+                    await apiCall(`/api/staff/${id}`, { method: 'DELETE' });
+                    showStaff(); // Refresh the list
+                } catch (error) {
+                    alert(`Fehler beim Löschen: ${error.message}`);
+                }
+            }
+        }
+
+        async function deleteOffer(id) {
+            if (confirm('Sind Sie sicher, dass Sie dieses Angebot löschen möchten?')) {
+                try {
+                    await apiCall(`/api/offers/${id}`, { method: 'DELETE' });
+                    showOffers(); // Refresh the list
+                } catch (error) {
+                    alert(`Fehler beim Löschen: ${error.message}`);
+                }
+            }
+        }
+
+        async function deleteAssignment(id) {
+            if (confirm('Sind Sie sicher, dass Sie diesen Einsatz löschen möchten?')) {
+                try {
+                    await apiCall(`/api/assignments/${id}`, { method: 'DELETE' });
+                    showAllAssignments(); // Refresh the list
+                } catch (error) {
+                    alert(`Fehler beim Löschen: ${error.message}`);
+                }
+            }
         }
 
         function showProfile() {
