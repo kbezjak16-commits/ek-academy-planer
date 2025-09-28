@@ -1406,33 +1406,532 @@
             }
         }
 
-        // Placeholder functions for forms and actions
+        // Form functions
         function showAddSchoolForm() {
-            alert('Formular zum Hinzufügen einer Schule - wird in der nächsten Version implementiert');
+            document.getElementById('adminContent').innerHTML = `
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Neue Schule hinzufügen.</h3>
+                        <p class="table-subtitle">Fügen Sie eine neue Kooperationsschule hinzu</p>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <form onsubmit="handleAddSchool(event)">
+                            <div class="form-group">
+                                <label class="form-label">Schulname *</label>
+                                <input type="text" class="form-input" id="schoolName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Adresse</label>
+                                <input type="text" class="form-input" id="schoolAddress">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ansprechpartner</label>
+                                <input type="text" class="form-input" id="schoolContact">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">E-Mail</label>
+                                <input type="email" class="form-input" id="schoolEmail">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" class="form-input" id="schoolPhone">
+                            </div>
+                            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary">Schule hinzufügen</button>
+                                <button type="button" class="btn btn-secondary" onclick="loadSchools()">Abbrechen</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
         }
 
         function showAddStaffForm() {
-            alert('Formular zum Hinzufügen eines Mitarbeiters - wird in der nächsten Version implementiert');
+            document.getElementById('adminContent').innerHTML = `
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Neuen Mitarbeiter hinzufügen.</h3>
+                        <p class="table-subtitle">Fügen Sie einen neuen Mitarbeiter hinzu</p>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <form onsubmit="handleAddStaff(event)">
+                            <div class="form-group">
+                                <label class="form-label">Name *</label>
+                                <input type="text" class="form-input" id="staffName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">E-Mail *</label>
+                                <input type="email" class="form-input" id="staffEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Passwort *</label>
+                                <input type="password" class="form-input" id="staffPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" class="form-input" id="staffPhone">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Qualifikationen</label>
+                                <input type="text" class="form-input" id="staffSkills" placeholder="z.B. Fußball, Basketball, Tanzen">
+                            </div>
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" id="staffIsAdmin">
+                                    <span class="form-label" style="margin: 0;">Administrator-Rechte</span>
+                                </label>
+                            </div>
+                            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary">Mitarbeiter hinzufügen</button>
+                                <button type="button" class="btn btn-secondary" onclick="loadStaff()">Abbrechen</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
         }
 
         function showAddOfferForm() {
-            alert('Formular zum Hinzufügen eines Angebots - wird in der nächsten Version implementiert');
+            document.getElementById('adminContent').innerHTML = `
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Neues Angebot hinzufügen.</h3>
+                        <p class="table-subtitle">Fügen Sie ein neues Angebot oder Programm hinzu</p>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <form onsubmit="handleAddOffer(event)">
+                            <div class="form-group">
+                                <label class="form-label">Angebotsname *</label>
+                                <input type="text" class="form-input" id="offerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Kategorie</label>
+                                <select class="form-input" id="offerCategory">
+                                    <option value="">Kategorie wählen</option>
+                                    <option value="Bewegte Pause">Bewegte Pause</option>
+                                    <option value="Lernband">Lernband</option>
+                                    <option value="Mittagsband">Mittagsband</option>
+                                    <option value="Schul-AG">Schul-AG</option>
+                                    <option value="Sonstiges">Sonstiges</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Beschreibung</label>
+                                <textarea class="form-input" id="offerDescription" rows="3" placeholder="Beschreibung des Angebots"></textarea>
+                            </div>
+                            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary">Angebot hinzufügen</button>
+                                <button type="button" class="btn btn-secondary" onclick="loadOffers()">Abbrechen</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
         }
 
-        function showAddAssignmentForm() {
-            alert('Formular zum Planen eines Einsatzes - wird in der nächsten Version implementiert');
+        async function showAddAssignmentForm() {
+            try {
+                const [schools, staff, offers] = await Promise.all([
+                    apiCall('/api/schools'),
+                    apiCall('/api/staff'),
+                    apiCall('/api/offers')
+                ]);
+
+                document.getElementById('adminContent').innerHTML = `
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Neuen Einsatz planen.</h3>
+                            <p class="table-subtitle">Planen Sie einen neuen Einsatz für einen Mitarbeiter</p>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <form onsubmit="handleAddAssignment(event)">
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                                    <div class="form-group">
+                                        <label class="form-label">Datum *</label>
+                                        <input type="date" class="form-input" id="assignmentDate" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Startzeit *</label>
+                                        <input type="time" class="form-input" id="assignmentStartTime" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Endzeit *</label>
+                                        <input type="time" class="form-input" id="assignmentEndTime" required>
+                                    </div>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                                    <div class="form-group">
+                                        <label class="form-label">Mitarbeiter *</label>
+                                        <select class="form-input" id="assignmentStaff" required>
+                                            <option value="">Mitarbeiter wählen</option>
+                                            ${staff.map(member => `<option value="${member.id}">${member.name}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Schule *</label>
+                                        <select class="form-input" id="assignmentSchool" required>
+                                            <option value="">Schule wählen</option>
+                                            ${schools.map(school => `<option value="${school.id}">${school.name}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Angebot *</label>
+                                        <select class="form-input" id="assignmentOffer" required>
+                                            <option value="">Angebot wählen</option>
+                                            ${offers.map(offer => `<option value="${offer.id}">${offer.name}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Anweisungen</label>
+                                    <textarea class="form-input" id="assignmentInstructions" rows="3" placeholder="Spezielle Anweisungen für diesen Einsatz"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-input" id="assignmentStatus">
+                                        <option value="geplant">Geplant</option>
+                                        <option value="bestätigt">Bestätigt</option>
+                                        <option value="ausgefallen">Ausgefallen</option>
+                                    </select>
+                                </div>
+                                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                    <button type="submit" class="btn btn-primary">Einsatz planen</button>
+                                    <button type="button" class="btn btn-secondary" onclick="loadAllAssignments()">Abbrechen</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                document.getElementById('adminContent').innerHTML = 
+                    `<div class="dashboard-card"><p class="error-message">Fehler beim Laden der Formulardaten: ${error.message}</p></div>`;
+            }
         }
 
-        function editSchool(id) {
-            alert(`Schule bearbeiten (ID: ${id}) - wird in der nächsten Version implementiert`);
+        // Edit functions
+        async function editSchool(id) {
+            try {
+                const schools = await apiCall('/api/schools');
+                const school = schools.find(s => s.id === id);
+                
+                if (!school) {
+                    alert('Schule nicht gefunden');
+                    return;
+                }
+
+                document.getElementById('adminContent').innerHTML = `
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Schule bearbeiten.</h3>
+                            <p class="table-subtitle">Bearbeiten Sie die Daten von ${school.name}</p>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <form onsubmit="handleEditSchool(event, ${id})">
+                                <div class="form-group">
+                                    <label class="form-label">Schulname *</label>
+                                    <input type="text" class="form-input" id="schoolName" value="${school.name}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Adresse</label>
+                                    <input type="text" class="form-input" id="schoolAddress" value="${school.address || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Ansprechpartner</label>
+                                    <input type="text" class="form-input" id="schoolContact" value="${school.contact_person || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">E-Mail</label>
+                                    <input type="email" class="form-input" id="schoolEmail" value="${school.contact_email || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Telefon</label>
+                                    <input type="tel" class="form-input" id="schoolPhone" value="${school.contact_phone || ''}">
+                                </div>
+                                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                    <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+                                    <button type="button" class="btn btn-secondary" onclick="loadSchools()">Abbrechen</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                alert(`Fehler beim Laden der Schuldaten: ${error.message}`);
+            }
         }
 
-        function editStaff(id) {
-            alert(`Mitarbeiter bearbeiten (ID: ${id}) - wird in der nächsten Version implementiert`);
+        async function editStaff(id) {
+            try {
+                const staff = await apiCall('/api/staff');
+                const member = staff.find(s => s.id === id);
+                
+                if (!member) {
+                    alert('Mitarbeiter nicht gefunden');
+                    return;
+                }
+
+                document.getElementById('adminContent').innerHTML = `
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Mitarbeiter bearbeiten.</h3>
+                            <p class="table-subtitle">Bearbeiten Sie die Daten von ${member.name}</p>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <form onsubmit="handleEditStaff(event, ${id})">
+                                <div class="form-group">
+                                    <label class="form-label">Name *</label>
+                                    <input type="text" class="form-input" id="staffName" value="${member.name}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">E-Mail *</label>
+                                    <input type="email" class="form-input" id="staffEmail" value="${member.email}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Neues Passwort (leer lassen für keine Änderung)</label>
+                                    <input type="password" class="form-input" id="staffPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Telefon</label>
+                                    <input type="tel" class="form-input" id="staffPhone" value="${member.phone || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Qualifikationen</label>
+                                    <input type="text" class="form-input" id="staffSkills" value="${member.skills || ''}" placeholder="z.B. Fußball, Basketball, Tanzen">
+                                </div>
+                                <div class="form-group">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <input type="checkbox" id="staffIsAdmin" ${member.is_admin ? 'checked' : ''}>
+                                        <span class="form-label" style="margin: 0;">Administrator-Rechte</span>
+                                    </label>
+                                </div>
+                                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                    <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+                                    <button type="button" class="btn btn-secondary" onclick="loadStaff()">Abbrechen</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                alert(`Fehler beim Laden der Mitarbeiterdaten: ${error.message}`);
+            }
         }
 
-        function editOffer(id) {
-            alert(`Angebot bearbeiten (ID: ${id}) - wird in der nächsten Version implementiert`);
+        async function editOffer(id) {
+            try {
+                const offers = await apiCall('/api/offers');
+                const offer = offers.find(o => o.id === id);
+                
+                if (!offer) {
+                    alert('Angebot nicht gefunden');
+                    return;
+                }
+
+                document.getElementById('adminContent').innerHTML = `
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Angebot bearbeiten.</h3>
+                            <p class="table-subtitle">Bearbeiten Sie das Angebot ${offer.name}</p>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <form onsubmit="handleEditOffer(event, ${id})">
+                                <div class="form-group">
+                                    <label class="form-label">Angebotsname *</label>
+                                    <input type="text" class="form-input" id="offerName" value="${offer.name}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Kategorie</label>
+                                    <select class="form-input" id="offerCategory">
+                                        <option value="">Kategorie wählen</option>
+                                        <option value="Bewegte Pause" ${offer.category === 'Bewegte Pause' ? 'selected' : ''}>Bewegte Pause</option>
+                                        <option value="Lernband" ${offer.category === 'Lernband' ? 'selected' : ''}>Lernband</option>
+                                        <option value="Mittagsband" ${offer.category === 'Mittagsband' ? 'selected' : ''}>Mittagsband</option>
+                                        <option value="Schul-AG" ${offer.category === 'Schul-AG' ? 'selected' : ''}>Schul-AG</option>
+                                        <option value="Sonstiges" ${offer.category === 'Sonstiges' ? 'selected' : ''}>Sonstiges</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Beschreibung</label>
+                                    <textarea class="form-input" id="offerDescription" rows="3">${offer.description || ''}</textarea>
+                                </div>
+                                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                    <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+                                    <button type="button" class="btn btn-secondary" onclick="loadOffers()">Abbrechen</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                alert(`Fehler beim Laden der Angebotsdaten: ${error.message}`);
+            }
+        }
+
+        // Handle form submissions
+        async function handleAddSchool(event) {
+            event.preventDefault();
+            
+            const schoolData = {
+                name: document.getElementById('schoolName').value,
+                address: document.getElementById('schoolAddress').value,
+                contact_person: document.getElementById('schoolContact').value,
+                contact_email: document.getElementById('schoolEmail').value,
+                contact_phone: document.getElementById('schoolPhone').value
+            };
+
+            try {
+                await apiCall('/api/schools', {
+                    method: 'POST',
+                    body: JSON.stringify(schoolData)
+                });
+                alert('Schule erfolgreich hinzugefügt!');
+                loadSchools();
+            } catch (error) {
+                alert(`Fehler beim Hinzufügen: ${error.message}`);
+            }
+        }
+
+        async function handleEditSchool(event, id) {
+            event.preventDefault();
+            
+            const schoolData = {
+                name: document.getElementById('schoolName').value,
+                address: document.getElementById('schoolAddress').value,
+                contact_person: document.getElementById('schoolContact').value,
+                contact_email: document.getElementById('schoolEmail').value,
+                contact_phone: document.getElementById('schoolPhone').value
+            };
+
+            try {
+                await apiCall(`/api/schools/${id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify(schoolData)
+                });
+                alert('Schule erfolgreich aktualisiert!');
+                loadSchools();
+            } catch (error) {
+                alert(`Fehler beim Aktualisieren: ${error.message}`);
+            }
+        }
+
+        async function handleAddStaff(event) {
+            event.preventDefault();
+            
+            const staffData = {
+                name: document.getElementById('staffName').value,
+                email: document.getElementById('staffEmail').value,
+                password: document.getElementById('staffPassword').value,
+                phone: document.getElementById('staffPhone').value,
+                skills: document.getElementById('staffSkills').value,
+                is_admin: document.getElementById('staffIsAdmin').checked
+            };
+
+            try {
+                await apiCall('/api/staff', {
+                    method: 'POST',
+                    body: JSON.stringify(staffData)
+                });
+                alert('Mitarbeiter erfolgreich hinzugefügt!');
+                loadStaff();
+            } catch (error) {
+                alert(`Fehler beim Hinzufügen: ${error.message}`);
+            }
+        }
+
+        async function handleEditStaff(event, id) {
+            event.preventDefault();
+            
+            const staffData = {
+                name: document.getElementById('staffName').value,
+                email: document.getElementById('staffEmail').value,
+                phone: document.getElementById('staffPhone').value,
+                skills: document.getElementById('staffSkills').value,
+                is_admin: document.getElementById('staffIsAdmin').checked
+            };
+
+            const password = document.getElementById('staffPassword').value;
+            if (password) {
+                staffData.password = password;
+            }
+
+            try {
+                await apiCall(`/api/staff/${id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify(staffData)
+                });
+                alert('Mitarbeiter erfolgreich aktualisiert!');
+                loadStaff();
+            } catch (error) {
+                alert(`Fehler beim Aktualisieren: ${error.message}`);
+            }
+        }
+
+        async function handleAddOffer(event) {
+            event.preventDefault();
+            
+            const offerData = {
+                name: document.getElementById('offerName').value,
+                category: document.getElementById('offerCategory').value,
+                description: document.getElementById('offerDescription').value
+            };
+
+            try {
+                await apiCall('/api/offers', {
+                    method: 'POST',
+                    body: JSON.stringify(offerData)
+                });
+                alert('Angebot erfolgreich hinzugefügt!');
+                loadOffers();
+            } catch (error) {
+                alert(`Fehler beim Hinzufügen: ${error.message}`);
+            }
+        }
+
+        async function handleEditOffer(event, id) {
+            event.preventDefault();
+            
+            const offerData = {
+                name: document.getElementById('offerName').value,
+                category: document.getElementById('offerCategory').value,
+                description: document.getElementById('offerDescription').value
+            };
+
+            try {
+                await apiCall(`/api/offers/${id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify(offerData)
+                });
+                alert('Angebot erfolgreich aktualisiert!');
+                loadOffers();
+            } catch (error) {
+                alert(`Fehler beim Aktualisieren: ${error.message}`);
+            }
+        }
+
+        async function handleAddAssignment(event) {
+            event.preventDefault();
+            
+            const assignmentData = {
+                date: document.getElementById('assignmentDate').value,
+                start_time: document.getElementById('assignmentStartTime').value,
+                end_time: document.getElementById('assignmentEndTime').value,
+                staff_id: parseInt(document.getElementById('assignmentStaff').value),
+                school_id: parseInt(document.getElementById('assignmentSchool').value),
+                offer_id: parseInt(document.getElementById('assignmentOffer').value),
+                instructions: document.getElementById('assignmentInstructions').value,
+                status: document.getElementById('assignmentStatus').value
+            };
+
+            try {
+                await apiCall('/api/assignments', {
+                    method: 'POST',
+                    body: JSON.stringify(assignmentData)
+                });
+                alert('Einsatz erfolgreich geplant!');
+                loadAllAssignments();
+            } catch (error) {
+                alert(`Fehler beim Planen: ${error.message}`);
+            }
         }
 
         async function deleteSchool(id) {
