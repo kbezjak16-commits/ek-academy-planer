@@ -4,7 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EK Academy Planer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-orange: #ff7a05;
+            --primary-orange-hover: #e66a00;
+            --dark-bg: #121111;
+            --dark-overlay: rgba(18, 17, 17, 0.8);
+            --light-bg: #f3f3f3;
+            --white: #ffffff;
+            --black: #000000;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            
+            --font-primary: 'DM Sans', 'Inter', sans-serif;
+            --font-secondary: 'Inter', sans-serif;
+            
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,20 +47,21 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f5f5f5;
-            color: #333;
+            font-family: var(--font-primary);
+            background-color: var(--light-bg);
+            color: var(--gray-900);
             line-height: 1.6;
+            font-size: 16px;
         }
 
         /* Header */
         .header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 1rem;
+            padding: 1rem 0;
         }
 
         .header-content {
@@ -34,16 +70,19 @@
             align-items: center;
             max-width: 1200px;
             margin: 0 auto;
+            padding: 0 1rem;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #333;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--black);
+            font-family: var(--font-primary);
+            letter-spacing: -0.025em;
         }
 
         .logo .orange {
-            color: #ff6b35;
+            color: var(--primary-orange);
         }
 
         .user-info {
@@ -53,28 +92,35 @@
         }
 
         .user-role {
-            background: #ff6b35;
-            color: white;
+            background: var(--primary-orange);
+            color: var(--black);
             padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
+            border-radius: var(--border-radius);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.025em;
         }
 
         .logout-btn {
-            background: #6c757d;
-            color: white;
+            background: var(--gray-800);
+            color: var(--white);
             border: none;
             padding: 0.5rem 1rem;
-            border-radius: 5px;
+            border-radius: var(--border-radius);
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: var(--gray-900);
         }
 
         /* Navigation */
         .nav-container {
-            background: white;
-            border-bottom: 1px solid #eee;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
         }
 
         .nav-tabs {
@@ -83,121 +129,196 @@
             margin: 0 auto;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
+            padding: 0 1rem;
         }
 
         .nav-tab {
             flex: 1;
             min-width: 120px;
-            padding: 1rem;
+            padding: 1rem 1.5rem;
             text-align: center;
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #666;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-600);
             border-bottom: 3px solid transparent;
             transition: all 0.3s ease;
+            font-family: var(--font-primary);
         }
 
         .nav-tab.active {
-            color: #ff6b35;
-            border-bottom-color: #ff6b35;
-            background: #fff8f5;
+            color: var(--primary-orange);
+            border-bottom-color: var(--primary-orange);
+            background: linear-gradient(to bottom, transparent, rgba(255, 122, 5, 0.05));
         }
 
         .nav-tab:hover {
-            background: #f8f9fa;
+            background: var(--gray-100);
+            color: var(--gray-800);
         }
 
         /* Main Content */
         .main-content {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 1rem;
+            padding: 2rem 1rem;
         }
 
         .content-section {
             display: none;
-            background: white;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            margin-bottom: 1rem;
         }
 
         .content-section.active {
             display: block;
         }
 
-        .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: #333;
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--gray-800) 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius-xl);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-left: 3px solid var(--primary-orange);
+            border-top: 3px solid var(--primary-orange);
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-right: 3px solid var(--primary-orange);
+            border-bottom: 3px solid var(--primary-orange);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--gray-300);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            margin-top: 0.5rem;
         }
 
         /* Dashboard Grid */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
         }
 
         .dashboard-card {
-            background: white;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border-left: 4px solid #ff6b35;
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
         }
 
         .card-title {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            color: #333;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--gray-900);
         }
 
         .card-content {
-            color: #666;
+            color: var(--gray-700);
         }
 
         /* Buttons */
         .btn {
             padding: 0.75rem 1.5rem;
             border: none;
-            border-radius: 5px;
+            border-radius: var(--border-radius);
             cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
+            font-size: 0.875rem;
+            font-weight: 600;
             text-decoration: none;
             display: inline-block;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             margin: 0.25rem;
-            min-height: 44px; /* Touch-friendly */
+            min-height: 44px;
+            font-family: var(--font-primary);
+            letter-spacing: 0.025em;
         }
 
         .btn-primary {
-            background: #ff6b35;
-            color: white;
+            background: var(--primary-orange);
+            color: var(--black);
         }
 
         .btn-primary:hover {
-            background: #e55a2b;
+            background: var(--primary-orange-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
         }
 
         .btn-secondary {
-            background: #6c757d;
-            color: white;
+            background: var(--gray-600);
+            color: var(--white);
         }
 
         .btn-secondary:hover {
-            background: #5a6268;
+            background: var(--gray-700);
         }
 
         .btn-danger {
             background: #dc3545;
-            color: white;
+            color: var(--white);
         }
 
         .btn-danger:hover {
@@ -206,31 +327,67 @@
 
         .btn-success {
             background: #28a745;
-            color: white;
+            color: var(--white);
         }
 
         .btn-success:hover {
             background: #218838;
         }
 
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-orange);
+            border: 2px solid var(--primary-orange);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-orange);
+            color: var(--black);
+        }
+
         /* Admin Navigation */
         .admin-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
             margin-bottom: 2rem;
         }
 
         .admin-nav .btn {
-            flex: 1;
-            min-width: 120px;
+            margin: 0;
+            justify-self: stretch;
         }
 
         /* Tables */
         .table-container {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+        }
+
+        .table-header {
+            background: var(--gray-100);
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .table-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .table-subtitle {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .table-scroll {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
-            margin: 1rem 0;
         }
 
         .data-table {
@@ -241,21 +398,26 @@
 
         .data-table th,
         .data-table td {
-            padding: 0.75rem;
+            padding: 1rem;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--gray-200);
         }
 
         .data-table th {
-            background: #f8f9fa;
+            background: var(--gray-50);
             font-weight: 600;
-            color: #333;
-            position: sticky;
-            top: 0;
+            color: var(--gray-900);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .data-table tr:hover {
-            background: #f8f9fa;
+            background: var(--gray-50);
+        }
+
+        .data-table td {
+            font-size: 0.875rem;
         }
 
         /* Forms */
@@ -266,22 +428,25 @@
         .form-label {
             display: block;
             margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: #333;
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 0.875rem;
         }
 
         .form-input {
             width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #ddd;
-            border-radius: 5px;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--border-radius);
             font-size: 1rem;
             transition: border-color 0.3s ease;
+            font-family: var(--font-primary);
         }
 
         .form-input:focus {
             outline: none;
-            border-color: #ff6b35;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(255, 122, 5, 0.1);
         }
 
         /* Login Page */
@@ -290,71 +455,104 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--gray-800) 100%);
             padding: 1rem;
+            position: relative;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            width: 60px;
+            height: 60px;
+            border-left: 4px solid var(--primary-orange);
+            border-top: 4px solid var(--primary-orange);
+        }
+
+        .login-container::after {
+            content: '';
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            border-right: 4px solid var(--primary-orange);
+            border-bottom: 4px solid var(--primary-orange);
         }
 
         .login-card {
-            background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: var(--white);
+            border-radius: var(--border-radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-xl);
             width: 100%;
-            max-width: 400px;
+            max-width: 450px;
+            border: 1px solid var(--gray-200);
         }
 
         .login-header {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
         }
 
         .login-logo {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #333;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--black);
             margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
         }
 
         .login-tagline {
-            color: #666;
-            font-size: 0.9rem;
+            color: var(--gray-600);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .login-tagline .highlight {
+            color: var(--primary-orange);
+            font-weight: 600;
         }
 
         .login-tabs {
             display: flex;
             margin-bottom: 2rem;
-            border-radius: 5px;
+            border-radius: var(--border-radius);
             overflow: hidden;
-            border: 1px solid #ddd;
+            border: 2px solid var(--gray-200);
         }
 
         .login-tab {
             flex: 1;
-            padding: 0.75rem;
-            background: #f8f9fa;
+            padding: 0.875rem;
+            background: var(--gray-100);
             border: none;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
+            font-family: var(--font-primary);
+            transition: all 0.2s ease;
         }
 
         .login-tab.active {
-            background: #ff6b35;
-            color: white;
+            background: var(--primary-orange);
+            color: var(--black);
         }
 
         /* Loading */
         .loading {
             text-align: center;
             padding: 2rem;
-            color: #666;
+            color: var(--gray-600);
         }
 
         .spinner {
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #ff6b35;
+            border: 3px solid var(--gray-200);
+            border-top: 3px solid var(--primary-orange);
             border-radius: 50%;
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             animation: spin 1s linear infinite;
             margin: 0 auto 1rem;
         }
@@ -364,23 +562,85 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Error Messages */
+        /* Messages */
         .error-message {
-            background: #f8d7da;
-            color: #721c24;
-            padding: 0.75rem;
-            border-radius: 5px;
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: var(--border-radius);
             margin: 1rem 0;
-            border: 1px solid #f5c6cb;
+            border: 1px solid #fecaca;
+            font-size: 0.875rem;
         }
 
         .success-message {
-            background: #d4edda;
-            color: #155724;
-            padding: 0.75rem;
-            border-radius: 5px;
+            background: #f0fdf4;
+            color: #166534;
+            padding: 1rem;
+            border-radius: var(--border-radius);
             margin: 1rem 0;
-            border: 1px solid #c3e6cb;
+            border: 1px solid #bbf7d0;
+            font-size: 0.875rem;
+        }
+
+        /* Assignment Cards */
+        .assignment-card {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .assignment-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .assignment-date {
+            font-weight: 700;
+            color: var(--primary-orange);
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .assignment-time {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .assignment-details {
+            color: var(--gray-700);
+            font-size: 0.875rem;
+        }
+
+        .assignment-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--border-radius);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.5rem;
+        }
+
+        .status-planned {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
         /* Mobile Optimizations */
@@ -388,32 +648,46 @@
             .header-content {
                 flex-direction: column;
                 gap: 1rem;
+                padding: 0 1rem;
             }
 
             .nav-tabs {
                 flex-direction: column;
+                padding: 0;
             }
 
             .nav-tab {
                 min-width: auto;
-                padding: 0.75rem;
+                padding: 1rem;
+                border-bottom: 1px solid var(--gray-200);
+                border-left: 3px solid transparent;
+            }
+
+            .nav-tab.active {
+                border-bottom-color: var(--gray-200);
+                border-left-color: var(--primary-orange);
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
             }
 
             .dashboard-grid {
                 grid-template-columns: 1fr;
+                gap: 1rem;
             }
 
             .admin-nav {
-                flex-direction: column;
-            }
-
-            .admin-nav .btn {
-                flex: none;
-                width: 100%;
+                grid-template-columns: 1fr;
             }
 
             .data-table {
-                font-size: 0.8rem;
+                font-size: 0.75rem;
             }
 
             .data-table th,
@@ -421,36 +695,47 @@
                 padding: 0.5rem;
             }
 
-            .btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.8rem;
-            }
-
             .main-content {
-                padding: 0.5rem;
+                padding: 1rem;
             }
 
-            .content-section {
-                padding: 1rem;
+            .hero-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .dashboard-card {
+                padding: 1.5rem;
+            }
+
+            .login-card {
+                padding: 2rem;
+                margin: 1rem;
             }
         }
 
         @media (max-width: 480px) {
-            .login-card {
-                padding: 1.5rem;
-                margin: 0.5rem;
+            .hero-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.625rem 1rem;
+                font-size: 0.75rem;
+                min-height: 40px;
             }
 
             .data-table th,
             .data-table td {
-                padding: 0.25rem;
+                padding: 0.375rem;
                 font-size: 0.7rem;
-            }
-
-            .btn {
-                padding: 0.5rem;
-                font-size: 0.7rem;
-                min-height: 40px;
             }
         }
 
@@ -458,6 +743,21 @@
         .hidden {
             display: none !important;
         }
+
+        /* Utility classes */
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mt-0 { margin-top: 0; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
     </style>
 </head>
 <body>
@@ -466,7 +766,10 @@
         <div class="login-card">
             <div class="login-header">
                 <div class="login-logo">EK<span class="orange">.</span>ACADEMY<sup>®</sup></div>
-                <div class="login-tagline">Hier entsteht Entwicklung, die bleibt. <strong>SPORT. SOZIALES.</strong></div>
+                <div class="login-tagline">
+                    Hier entsteht Entwicklung, die bleibt.<br>
+                    <span class="highlight">SPORT. SOZIALES.</span>
+                </div>
             </div>
 
             <div class="login-tabs">
@@ -530,7 +833,7 @@
         <nav class="nav-container">
             <div class="nav-tabs">
                 <button class="nav-tab active" onclick="showSection('dashboard')">Dashboard</button>
-                <button class="nav-tab" onclick="showSection('assignments')">Einsätze</button>
+                <button class="nav-tab" onclick="showSection('assignments')">Meine Einsätze</button>
                 <button class="nav-tab" id="adminTab" onclick="showSection('admin')" style="display: none;">Verwaltung</button>
             </div>
         </nav>
@@ -539,10 +842,31 @@
         <main class="main-content">
             <!-- Dashboard Section -->
             <section id="dashboard" class="content-section active">
-                <h2 class="section-title">Dashboard</h2>
+                <div class="hero-section">
+                    <h1 class="hero-title">Academy in Motion.</h1>
+                    <p class="hero-subtitle">
+                        Willkommen im EK Academy Planer. Hier verwalten Sie Ihre Einsätze, 
+                        Schulkooperationen und alles was für erfolgreiche Trainings wichtig ist.
+                    </p>
+                    <div class="hero-stats" id="dashboardStats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalAssignments">-</span>
+                            <span class="stat-label">Einsätze diese Woche</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalSchools">11</span>
+                            <span class="stat-label">Kooperationsschulen</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalStaff">-</span>
+                            <span class="stat-label">Aktive Mitarbeiter</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="dashboard-grid">
                     <div class="dashboard-card">
-                        <h3 class="card-title">Meine nächsten Einsätze</h3>
+                        <h3 class="card-title">Meine nächsten Einsätze.</h3>
                         <div class="card-content" id="upcomingAssignments">
                             <div class="loading">
                                 <div class="spinner"></div>
@@ -551,10 +875,10 @@
                         </div>
                     </div>
                     <div class="dashboard-card">
-                        <h3 class="card-title">Schnellzugriff</h3>
+                        <h3 class="card-title">Schnellzugriff.</h3>
                         <div class="card-content">
                             <button class="btn btn-primary" onclick="showSection('assignments')">Alle Einsätze anzeigen</button>
-                            <button class="btn btn-secondary" onclick="showProfile()">Profil bearbeiten</button>
+                            <button class="btn btn-outline" onclick="showProfile()">Profil bearbeiten</button>
                         </div>
                     </div>
                 </div>
@@ -562,26 +886,42 @@
 
             <!-- Assignments Section -->
             <section id="assignments" class="content-section">
-                <h2 class="section-title">Meine Einsätze</h2>
-                <div id="assignmentsList">
-                    <div class="loading">
-                        <div class="spinner"></div>
-                        Lade Einsätze...
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2 class="table-title">Meine Einsätze.</h2>
+                        <p class="table-subtitle">Übersicht über alle Ihre geplanten und vergangenen Einsätze</p>
+                    </div>
+                    <div id="assignmentsList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Lade Einsätze...
+                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- Admin Section -->
             <section id="admin" class="content-section">
-                <h2 class="section-title">Verwaltung</h2>
+                <div class="hero-section">
+                    <h1 class="hero-title">Verwaltung.</h1>
+                    <p class="hero-subtitle">
+                        Verwalten Sie Schulen, Mitarbeiter, Angebote und Einsätze. 
+                        Behalten Sie den Überblick über alle Aktivitäten der EK Academy.
+                    </p>
+                </div>
+
                 <div class="admin-nav">
-                    <button class="btn btn-primary" onclick="showAdminSection('schools')">Schulen</button>
-                    <button class="btn btn-primary" onclick="showAdminSection('staff')">Mitarbeiter</button>
-                    <button class="btn btn-primary" onclick="showAdminSection('offers')">Angebote</button>
+                    <button class="btn btn-primary" onclick="showAdminSection('schools')">Schulen verwalten</button>
+                    <button class="btn btn-primary" onclick="showAdminSection('staff')">Mitarbeiter verwalten</button>
+                    <button class="btn btn-primary" onclick="showAdminSection('offers')">Angebote verwalten</button>
                     <button class="btn btn-primary" onclick="showAdminSection('allAssignments')">Alle Einsätze</button>
                 </div>
+                
                 <div id="adminContent">
-                    <p>Wählen Sie einen Bereich aus der Navigation.</p>
+                    <div class="dashboard-card text-center">
+                        <h3 class="card-title">Wählen Sie einen Bereich.</h3>
+                        <p class="card-content">Nutzen Sie die Navigation oben, um einen Verwaltungsbereich auszuwählen.</p>
+                    </div>
                 </div>
             </section>
         </main>
@@ -619,7 +959,12 @@
         // Utility functions
         function formatDate(dateString) {
             const date = new Date(dateString);
-            return date.toLocaleDateString('de-DE');
+            return date.toLocaleDateString('de-DE', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
         }
 
         function formatTime(timeString) {
@@ -706,7 +1051,6 @@
                 showLoginPage();
             } catch (error) {
                 console.error('Logout failed:', error);
-                // Force logout even if API call fails
                 currentUser = null;
                 showLoginPage();
             }
@@ -766,17 +1110,39 @@
         // Dashboard functions
         async function loadDashboard() {
             try {
+                // Load assignments for current user
                 const assignments = await apiCall('/api/my-assignments');
                 const upcomingContainer = document.getElementById('upcomingAssignments');
+                
+                // Update stats
+                document.getElementById('totalAssignments').textContent = assignments.length;
+                
+                if (currentUser.is_admin) {
+                    // Load admin stats
+                    try {
+                        const [schools, staff] = await Promise.all([
+                            apiCall('/api/schools'),
+                            apiCall('/api/staff')
+                        ]);
+                        document.getElementById('totalSchools').textContent = schools.length;
+                        document.getElementById('totalStaff').textContent = staff.length;
+                    } catch (error) {
+                        console.error('Failed to load admin stats:', error);
+                    }
+                }
                 
                 if (assignments.length === 0) {
                     upcomingContainer.innerHTML = '<p>Keine bevorstehenden Einsätze</p>';
                 } else {
                     upcomingContainer.innerHTML = assignments.slice(0, 3).map(assignment => `
-                        <div style="margin-bottom: 1rem; padding: 0.75rem; background: #f8f9fa; border-radius: 5px;">
-                            <strong>${formatDate(assignment.date)}</strong><br>
-                            ${formatTime(assignment.start_time)}-${formatTime(assignment.end_time)} Uhr<br>
-                            <small>${assignment.school_name} - ${assignment.offer_name}</small>
+                        <div class="assignment-card">
+                            <div class="assignment-date">${formatDate(assignment.date)}</div>
+                            <div class="assignment-time">${formatTime(assignment.start_time)} - ${formatTime(assignment.end_time)} Uhr</div>
+                            <div class="assignment-details">
+                                <strong>${assignment.school_name}</strong><br>
+                                ${assignment.offer_name}
+                            </div>
+                            <span class="assignment-status status-${assignment.status.toLowerCase()}">${assignment.status}</span>
                         </div>
                     `).join('');
                 }
@@ -793,10 +1159,10 @@
                 const container = document.getElementById('assignmentsList');
                 
                 if (assignments.length === 0) {
-                    container.innerHTML = '<p>Keine Einsätze gefunden</p>';
+                    container.innerHTML = '<div class="dashboard-card text-center"><p>Keine Einsätze gefunden</p></div>';
                 } else {
                     container.innerHTML = `
-                        <div class="table-container">
+                        <div class="table-scroll">
                             <table class="data-table">
                                 <thead>
                                     <tr>
@@ -815,7 +1181,7 @@
                                             <td>${formatTime(assignment.start_time)}-${formatTime(assignment.end_time)}</td>
                                             <td>${assignment.school_name}</td>
                                             <td>${assignment.offer_name}</td>
-                                            <td>${assignment.status}</td>
+                                            <td><span class="assignment-status status-${assignment.status.toLowerCase()}">${assignment.status}</span></td>
                                             <td>
                                                 <button class="btn btn-secondary" onclick="showAssignmentDetails(${assignment.id})">Details</button>
                                             </td>
@@ -828,7 +1194,7 @@
                 }
             } catch (error) {
                 document.getElementById('assignmentsList').innerHTML = 
-                    `<p class="error-message">Fehler beim Laden: ${error.message}</p>`;
+                    `<div class="dashboard-card"><p class="error-message">Fehler beim Laden: ${error.message}</p></div>`;
             }
         }
 
@@ -860,41 +1226,44 @@
             try {
                 const schools = await apiCall('/api/schools');
                 document.getElementById('adminContent').innerHTML = `
-                    <h3>Schulverwaltung</h3>
-                    <div style="margin-bottom: 2rem;">
-                        <button class="btn btn-success" onclick="showAddSchoolForm()">Neue Schule hinzufügen</button>
-                    </div>
                     <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Adresse</th>
-                                    <th>Ansprechpartner</th>
-                                    <th>E-Mail</th>
-                                    <th>Aktionen</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${schools.map(school => `
+                        <div class="table-header">
+                            <h3 class="table-title">Schulverwaltung.</h3>
+                            <p class="table-subtitle">Verwalten Sie alle Kooperationsschulen</p>
+                            <button class="btn btn-success mt-2" onclick="showAddSchoolForm()">Neue Schule hinzufügen</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
                                     <tr>
-                                        <td>${school.name}</td>
-                                        <td>${school.address || '-'}</td>
-                                        <td>${school.contact_person || '-'}</td>
-                                        <td>${school.contact_email || '-'}</td>
-                                        <td>
-                                            <button class="btn btn-secondary" onclick="editSchool(${school.id})">Bearbeiten</button>
-                                            <button class="btn btn-danger" onclick="deleteSchool(${school.id})">Löschen</button>
-                                        </td>
+                                        <th>Name</th>
+                                        <th>Adresse</th>
+                                        <th>Ansprechpartner</th>
+                                        <th>E-Mail</th>
+                                        <th>Aktionen</th>
                                     </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    ${schools.map(school => `
+                                        <tr>
+                                            <td><strong>${school.name}</strong></td>
+                                            <td>${school.address || '-'}</td>
+                                            <td>${school.contact_person || '-'}</td>
+                                            <td>${school.contact_email || '-'}</td>
+                                            <td>
+                                                <button class="btn btn-secondary" onclick="editSchool(${school.id})">Bearbeiten</button>
+                                                <button class="btn btn-danger" onclick="deleteSchool(${school.id})">Löschen</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 `;
             } catch (error) {
                 document.getElementById('adminContent').innerHTML = 
-                    `<p class="error-message">Fehler beim Laden der Schulen: ${error.message}</p>`;
+                    `<div class="dashboard-card"><p class="error-message">Fehler beim Laden der Schulen: ${error.message}</p></div>`;
             }
         }
 
@@ -902,43 +1271,46 @@
             try {
                 const staff = await apiCall('/api/staff');
                 document.getElementById('adminContent').innerHTML = `
-                    <h3>Mitarbeiterverwaltung</h3>
-                    <div style="margin-bottom: 2rem;">
-                        <button class="btn btn-success" onclick="showAddStaffForm()">Neuen Mitarbeiter hinzufügen</button>
-                    </div>
                     <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>E-Mail</th>
-                                    <th>Telefon</th>
-                                    <th>Qualifikationen</th>
-                                    <th>Admin</th>
-                                    <th>Aktionen</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${staff.map(member => `
+                        <div class="table-header">
+                            <h3 class="table-title">Mitarbeiterverwaltung.</h3>
+                            <p class="table-subtitle">Verwalten Sie alle Mitarbeiter und deren Berechtigungen</p>
+                            <button class="btn btn-success mt-2" onclick="showAddStaffForm()">Neuen Mitarbeiter hinzufügen</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
                                     <tr>
-                                        <td>${member.name}</td>
-                                        <td>${member.email}</td>
-                                        <td>${member.phone || '-'}</td>
-                                        <td>${member.skills || '-'}</td>
-                                        <td>${member.is_admin ? 'Ja' : 'Nein'}</td>
-                                        <td>
-                                            <button class="btn btn-secondary" onclick="editStaff(${member.id})">Bearbeiten</button>
-                                            ${member.id !== currentUser.id ? `<button class="btn btn-danger" onclick="deleteStaff(${member.id})">Löschen</button>` : ''}
-                                        </td>
+                                        <th>Name</th>
+                                        <th>E-Mail</th>
+                                        <th>Telefon</th>
+                                        <th>Qualifikationen</th>
+                                        <th>Admin</th>
+                                        <th>Aktionen</th>
                                     </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    ${staff.map(member => `
+                                        <tr>
+                                            <td><strong>${member.name}</strong></td>
+                                            <td>${member.email}</td>
+                                            <td>${member.phone || '-'}</td>
+                                            <td>${member.skills || '-'}</td>
+                                            <td>${member.is_admin ? '<span class="assignment-status status-confirmed">Ja</span>' : '<span class="assignment-status status-planned">Nein</span>'}</td>
+                                            <td>
+                                                <button class="btn btn-secondary" onclick="editStaff(${member.id})">Bearbeiten</button>
+                                                ${member.id !== currentUser.id ? `<button class="btn btn-danger" onclick="deleteStaff(${member.id})">Löschen</button>` : ''}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 `;
             } catch (error) {
                 document.getElementById('adminContent').innerHTML = 
-                    `<p class="error-message">Fehler beim Laden der Mitarbeiter: ${error.message}</p>`;
+                    `<div class="dashboard-card"><p class="error-message">Fehler beim Laden der Mitarbeiter: ${error.message}</p></div>`;
             }
         }
 
@@ -946,39 +1318,42 @@
             try {
                 const offers = await apiCall('/api/offers');
                 document.getElementById('adminContent').innerHTML = `
-                    <h3>Angebotsverwaltung</h3>
-                    <div style="margin-bottom: 2rem;">
-                        <button class="btn btn-success" onclick="showAddOfferForm()">Neues Angebot hinzufügen</button>
-                    </div>
                     <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Kategorie</th>
-                                    <th>Beschreibung</th>
-                                    <th>Aktionen</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${offers.map(offer => `
+                        <div class="table-header">
+                            <h3 class="table-title">Angebotsverwaltung.</h3>
+                            <p class="table-subtitle">Verwalten Sie alle verfügbaren Angebote und Programme</p>
+                            <button class="btn btn-success mt-2" onclick="showAddOfferForm()">Neues Angebot hinzufügen</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
                                     <tr>
-                                        <td>${offer.name}</td>
-                                        <td>${offer.category || '-'}</td>
-                                        <td>${offer.description || '-'}</td>
-                                        <td>
-                                            <button class="btn btn-secondary" onclick="editOffer(${offer.id})">Bearbeiten</button>
-                                            <button class="btn btn-danger" onclick="deleteOffer(${offer.id})">Löschen</button>
-                                        </td>
+                                        <th>Name</th>
+                                        <th>Kategorie</th>
+                                        <th>Beschreibung</th>
+                                        <th>Aktionen</th>
                                     </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    ${offers.map(offer => `
+                                        <tr>
+                                            <td><strong>${offer.name}</strong></td>
+                                            <td>${offer.category || '-'}</td>
+                                            <td>${offer.description || '-'}</td>
+                                            <td>
+                                                <button class="btn btn-secondary" onclick="editOffer(${offer.id})">Bearbeiten</button>
+                                                <button class="btn btn-danger" onclick="deleteOffer(${offer.id})">Löschen</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 `;
             } catch (error) {
                 document.getElementById('adminContent').innerHTML = 
-                    `<p class="error-message">Fehler beim Laden der Angebote: ${error.message}</p>`;
+                    `<div class="dashboard-card"><p class="error-message">Fehler beim Laden der Angebote: ${error.message}</p></div>`;
             }
         }
 
@@ -986,45 +1361,48 @@
             try {
                 const assignments = await apiCall('/api/assignments');
                 document.getElementById('adminContent').innerHTML = `
-                    <h3>Einsatzverwaltung</h3>
-                    <div style="margin-bottom: 2rem;">
-                        <button class="btn btn-success" onclick="showAddAssignmentForm()">Neuen Einsatz planen</button>
-                    </div>
                     <div class="table-container">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Datum</th>
-                                    <th>Zeit</th>
-                                    <th>Mitarbeiter</th>
-                                    <th>Schule</th>
-                                    <th>Angebot</th>
-                                    <th>Status</th>
-                                    <th>Aktionen</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${assignments.map(assignment => `
+                        <div class="table-header">
+                            <h3 class="table-title">Einsatzverwaltung.</h3>
+                            <p class="table-subtitle">Übersicht über alle geplanten und vergangenen Einsätze</p>
+                            <button class="btn btn-success mt-2" onclick="showAddAssignmentForm()">Neuen Einsatz planen</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
                                     <tr>
-                                        <td>${formatDate(assignment.date)}</td>
-                                        <td>${formatTime(assignment.start_time)}-${formatTime(assignment.end_time)}</td>
-                                        <td>${assignment.staff_name}</td>
-                                        <td>${assignment.school_name}</td>
-                                        <td>${assignment.offer_name}</td>
-                                        <td>${assignment.status}</td>
-                                        <td>
-                                            <button class="btn btn-secondary" onclick="showAssignmentDetails(${assignment.id})">Details</button>
-                                            <button class="btn btn-danger" onclick="deleteAssignment(${assignment.id})">Löschen</button>
-                                        </td>
+                                        <th>Datum</th>
+                                        <th>Zeit</th>
+                                        <th>Mitarbeiter</th>
+                                        <th>Schule</th>
+                                        <th>Angebot</th>
+                                        <th>Status</th>
+                                        <th>Aktionen</th>
                                     </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    ${assignments.map(assignment => `
+                                        <tr>
+                                            <td>${formatDate(assignment.date)}</td>
+                                            <td>${formatTime(assignment.start_time)}-${formatTime(assignment.end_time)}</td>
+                                            <td><strong>${assignment.staff_name}</strong></td>
+                                            <td>${assignment.school_name}</td>
+                                            <td>${assignment.offer_name}</td>
+                                            <td><span class="assignment-status status-${assignment.status.toLowerCase()}">${assignment.status}</span></td>
+                                            <td>
+                                                <button class="btn btn-secondary" onclick="showAssignmentDetails(${assignment.id})">Details</button>
+                                                <button class="btn btn-danger" onclick="deleteAssignment(${assignment.id})">Löschen</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 `;
             } catch (error) {
                 document.getElementById('adminContent').innerHTML = 
-                    `<p class="error-message">Fehler beim Laden der Einsätze: ${error.message}</p>`;
+                    `<div class="dashboard-card"><p class="error-message">Fehler beim Laden der Einsätze: ${error.message}</p></div>`;
             }
         }
 
