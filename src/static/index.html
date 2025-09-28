@@ -927,33 +927,72 @@
         </main>
     </div>
 
+    <!-- Include offline functionality -->
+    <script src="/offline.js"></script>
+    
     <script>
         // Global variables
         let currentUser = null;
         let currentSection = 'dashboard';
         let currentAdminSection = null;
+        let currentLocation = null;
 
-        // API helper function
+        // API helper function with offline support
         async function apiCall(endpoint, options = {}) {
-            try {
-                const response = await fetch(endpoint, {
-                    headers: {
-                        'Content-Type': 'application/json',
-                        ...options.headers
-                    },
-                    ...options
-                });
+            if (window.offlineManager) {
+                return await window.offlineManager.apiCallWithOffline(endpoint, options);
+            } else {
+                // Fallback if offline manager not loaded
+                try {
+                    const response = await fetch(endpoint, {
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...options.headers
+                        },
+                        ...options
+                    });
 
-                if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({}));
-                    throw new Error(errorData.error || `HTTP ${response.status}`);
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error || `HTTP ${response.status}`);
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.error('API call failed:', error);
+                    throw error;
+                }
+            }
+        }
+
+        // GPS and location functions
+        function getCurrentLocation() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    reject(new Error('Geolocation wird nicht unterstützt'));
+                    return;
                 }
 
-                return await response.json();
-            } catch (error) {
-                console.error('API call failed:', error);
-                throw error;
-            }
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        currentLocation = {
+                            latitude: position.coords.latitude,
+                            longitude: position.coords.longitude,
+                            accuracy: position.coords.accuracy
+                        };
+                        resolve(currentLocation);
+                    },
+                    error => {
+                        console.error('Geolocation error:', error);
+                        reject(error);
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 300000 // 5 minutes
+                    }
+                );
+            });
         }
 
         // Utility functions

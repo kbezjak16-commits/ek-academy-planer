@@ -18,6 +18,14 @@ class Assignment(db.Model):
     lesson_notes = db.Column(db.Text, nullable=True)  # Specific instructions for this lesson
     attached_files_json = db.Column(db.Text, nullable=True)  # JSON array of file paths
     
+    # New enhanced fields
+    materials = db.Column(db.Text, nullable=True)  # JSON string for uploaded materials
+    checkin_data = db.Column(db.Text, nullable=True)  # JSON string for check-in/check-out data
+    photos = db.Column(db.Text, nullable=True)  # JSON string for uploaded photos
+    notifications = db.Column(db.Text, nullable=True)  # JSON string for notification history
+    feedback = db.Column(db.Text, nullable=True)  # JSON string for feedback and ratings
+    instructions = db.Column(db.Text, nullable=True)  # Additional instructions field
+    
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
     updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(), onupdate=db.func.current_timestamp())
 
@@ -61,7 +69,13 @@ class Assignment(db.Model):
             'offer_name': self.offer.name if self.offer else None,
             'status': self.status,
             'lesson_notes': self.lesson_notes,
+            'instructions': self.instructions,
             'attached_files': self.attached_files,
+            'materials': json.loads(self.materials) if self.materials else [],
+            'checkin_data': json.loads(self.checkin_data) if self.checkin_data else [],
+            'photos': json.loads(self.photos) if self.photos else [],
+            'notifications': json.loads(self.notifications) if self.notifications else [],
+            'feedback': json.loads(self.feedback) if self.feedback else {},
             'created_at': self.created_at.isoformat() if self.created_at else None,
             'updated_at': self.updated_at.isoformat() if self.updated_at else None
         }

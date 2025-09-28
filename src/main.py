@@ -16,6 +16,9 @@ from src.routes.school import school_bp
 from src.routes.staff import staff_bp
 from src.routes.offer import offer_bp
 from src.routes.assignment import assignment_bp
+from src.routes.material import material_bp
+from src.routes.checkin import checkin_bp
+from src.routes.notifications import notifications_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
@@ -35,6 +38,9 @@ app.register_blueprint(school_bp, url_prefix='/api')
 app.register_blueprint(staff_bp, url_prefix='/api')
 app.register_blueprint(offer_bp, url_prefix='/api')
 app.register_blueprint(assignment_bp, url_prefix='/api')
+app.register_blueprint(material_bp, url_prefix='/')
+app.register_blueprint(checkin_bp, url_prefix='/')
+app.register_blueprint(notifications_bp, url_prefix='/')
 
 # uncomment if you need to use database
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
